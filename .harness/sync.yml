@@ -1,0 +1,41 @@
+# themoment-ai-harness-sync 동기화 설정
+# 참고: https://github.com/themoment-team/themoment-ai-harness-sync/wiki/Per-Repo-Config
+
+enabled: true
+
+groups:
+  - claude
+
+overrides:
+  # Kotlin/Spring 백엔드 전용 스킬 — 이 프로젝트에는 해당 백엔드가 없다
+  claude/skills/kotlin-spring-arch: false
+  claude/skills/kotest-guide: false
+  claude/skills/migration-guide: false
+  claude/skills/api-design: false
+  claude/skills/database-schema: false
+  claude/skills/the-sdk: false
+  # Java/Spring 백엔드 전용 스킬
+  claude/skills/java-spring-arch: false
+
+  # Kotlin 백엔드 전용 에이전트
+  claude/agents/kotlin-convention-validator: false
+  claude/agents/kotlin-test-fixer: false
+
+  # 훅은 opt-in — dispatcher 와 settings 는 필수
+  claude/hooks/dispatcher: true
+  claude/settings: true
+  claude/hooks/secret-guard: true
+  claude/hooks/command-guard: true
+  claude/hooks/ts-check: true
+
+  # 린터·포매터는 ESLint + Prettier 를 쓴다 — biome 은 켜지 않는다
+  claude/hooks/eslint: true
+  claude/hooks/prettier: true
+  claude/hooks/biome: false
+
+  # Next.js FSD 프로젝트 파일 (opt-in) — steiger.config.mjs, scripts/check-fsd-dependencies.mjs
+  nextjs/fsd/steiger-config: true
+  nextjs/fsd/dependency-check: true
+
+language: ko
+pr_label: true
